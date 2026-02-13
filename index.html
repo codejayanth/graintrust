@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrainTrust - Know Your Rice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wheat: #E8DCC4;
+            --earth: #8B7355;
+            --deep-green: #3A5A40;
+            --terracotta: #BC6C25;
+            --cream: #FAF7F2;
+            --charcoal: #2B2B2B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--charcoal);
+            background: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--deep-green);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: color 0.3s;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--wheat) 0%, var(--cream) 100%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--deep-green);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--earth);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--deep-green);
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--deep-green);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--deep-green);
+        }
+
+        /* Decorative rice grain pattern */
+        .grain-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 30%, var(--earth) 2px, transparent 2px),
+                radial-gradient(circle at 60% 70%, var(--earth) 2px, transparent 2px),
+                radial-gradient(circle at 80% 20%, var(--earth) 2px, transparent 2px);
+            background-size: 100px 100px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--deep-green);
+            font-weight: 300;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.1s; }
+        .step:nth-child(2) { animation-delay: 0.2s; }
+        .step:nth-child(3) { animation-delay: 0.3s; }
+        .step:nth-child(4) { animation-delay: 0.4s; }
+
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: var(--wheat);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--deep-green);
+            font-weight: 500;
+        }
+
+        .step p {
+            color: var(--earth);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: var(--cream);
+            padding: 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--wheat) 0%, #D4C4A8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '🌾';
+            position: absolute;
+            font-size: 8rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-origin {
+            font-size: 0.85rem;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: var(--earth);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(139, 115, 85, 0.2);
+        }
+
+        .batch-info {
+            font-size: 0.85rem;
+            color: var(--earth);
+        }
+
+        .batch-label {
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-green);
+            font-weight: 600;
+        }
+
+        /* Journey Tracker Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--earth);
+            z-index: 10;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--charcoal);
+        }
+
+        .journey-header {
+            padding: 4rem 3rem 2rem;
+            background: linear-gradient(135deg, var(--deep-green) 0%, var(--earth) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .journey-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .journey-batch {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        /* Timeline */
+        .timeline {
+            padding: 3rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--deep-green), var(--wheat));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 3px solid var(--deep-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: var(--earth);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(139, 115, 85, 0.2);
+        }
+
+        .detail-item {
+            font-size: 0.9rem;
+        }
+
+        .detail-label {
+            color: var(--earth);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            color: var(--charcoal);
+        }
+
+        /* Farmer Profile */
+        .farmer-profile {
+            padding: 3rem;
+            background: var(--deep-green);
+            color: white;
+            text-align: center;
+        }
+
+        .farmer-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--wheat) 0%, var(--earth) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 4px solid white;
+        }
+
+        .farmer-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .farmer-location {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .farmer-story {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Quality Certificates */
+        .quality-section {
+            padding: 3rem;
+            background: white;
+        }
+
+        .quality-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--deep-green);
+        }
+
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .certificate {
+            text-align: center;
+            padding: 2rem;
+            background: var(--cream);
+            border: 1px solid rgba(139, 115, 85, 0.2);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-name {
+            font-weight: 500;
+            color: var(--deep-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-status {
+            font-size: 0.85rem;
+            color: var(--terracotta);
+        }
+
+        /* Sustainability Impact */
+        .sustainability {
+            padding: 3rem;
+            background: var(--cream);
+        }
+
+        .sustainability h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--deep-green);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .impact-item {
+            padding: 2rem;
+        }
+
+        .impact-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--deep-green);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            color: var(--earth);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 8rem 2rem;
+            background: var(--cream);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            color: var(--earth);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form select {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--wheat);
+            background: var(--cream);
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: var(--charcoal);
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--deep-green);
+            background: white;
+        }
+
+        .checkbox-wrapper {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-wrapper label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--earth);
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.25rem 3rem;
+            background: var(--deep-green);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .submit-button:hover {
+            background: var(--terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .form-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                padding-left: 80px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-icon {
+                left: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* QR Scanner Section */
+        .qr-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--deep-green) 0%, var(--earth) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .qr-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .qr-section p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .qr-demo {
+            display: inline-block;
+            padding: 8rem 6rem;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .qr-demo:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-code {
+            font-size: 10rem;
+        }
+
+        .scan-text {
+            color: var(--earth);
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">GrainTrust</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="grain-pattern"></div>
+        <div class="hero-content">
+            <h1>Know Your Rice</h1>
+            <p class="hero-subtitle">Every grain has a story. From our fields to your kitchen, delivered fresh in 3 days.</p>
+            <a href="#products" class="cta-button">EXPLORE RICE</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title">From Field to Fork</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Harvest</h3>
+                <p>Our partner farmers handpick rice at peak ripeness from sustainable farms across India.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Mill</h3>
+                <p>Processed at our family-owned mill with three generations of expertise and modern quality controls.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Test</h3>
+                <p>Every batch is lab-tested for purity, pesticide residue, and quality before packaging.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Track</h3>
+                <p>Scan the QR code on your bag to see the complete journey from farm to your kitchen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="products-container">
+            <h2 class="section-title">Our Rice</h2>
+            <div class="product-grid">
+                <div class="product-card" onclick="showJourney('basmati')">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <div class="product-origin">Punjab, India</div>
+                        <h3 class="product-name">Aged Basmati</h3>
+                        <p class="product-description">Premium 1121 basmati aged for 2 years. Long, slender grains with an aromatic, nutty flavor.</p>
+                        <div class="product-meta">
+                            <div class="batch-info">
+                                <div class="batch-label">Batch:</div>
+                                <div>BAS-2024-347</div>
+                                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--terracotta);">Harvested 5 days ago</div>
+                            </div>
+                            <div class="price">₹299</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showJourney('jasmine')">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <div class="product-origin">Kerala, India</div>
+                        <h3 class="product-name">Jasmine Rice</h3>
+                        <p class="product-description">Fragrant long-grain rice with a subtle floral aroma. Perfect for Asian cuisine.</p>
+                        <div class="product-meta">
+                            <div class="batch-info">
+                                <div class="batch-label">Batch:</div>
+                                <div>JAS-2024-189</div>
+                                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--terracotta);">Harvested 4 days ago</div>
+                            </div>
+                            <div class="price">₹249</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="showJourney('brown')">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <div class="product-origin">Maharashtra, India</div>
+                        <h3 class="product-name">Organic Brown Rice</h3>
+                        <p class="product-description">100% organic whole grain rice. Rich in fiber and nutrients with a nutty taste.</p>
+                        <div class="product-meta">
+                            <div class="batch-info">
+                                <div class="batch-label">Batch:</div>
+                                <div>BRN-2024-521</div>
+                                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--terracotta);">Harvested 6 days ago</div>
+                            </div>
+                            <div class="price">₹199</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Section -->
+    <section class="qr-section">
+        <h2>Trace Your Rice</h2>
+        <p>Scan the QR code on your rice bag to see its complete journey</p>
+        <div class="qr-demo" onclick="showJourney('basmati')">
+            <div class="qr-code">⊞</div>
+            <div class="scan-text">Click to see demo journey</div>
+        </div>
+    </section>
+
+    <!-- Journey Modal -->
+    <div class="modal" id="journeyModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div class="journey-header">
+                <h2>Your Rice Journey</h2>
+                <p class="journey-batch">Batch: <span id="modalBatch">BAS-2024-347</span></p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">🌾</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 28, 2025</div>
+                        <h3 class="timeline-title">Harvest</h3>
+                        <p class="timeline-description">Your rice was harvested from organic fields in Punjab, India during the winter harvest season when grains are at peak quality.</p>
+                        <div class="timeline-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Location</div>
+                                <div class="detail-value">Punjab, India</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Farm Size</div>
+                                <div class="detail-value">45 hectares</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Weather</div>
+                                <div class="detail-value">Clear, 22°C</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Variety</div>
+                                <div class="detail-value">Basmati 1121</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🏭</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 30, 2025</div>
+                        <h3 class="timeline-title">Milling</h3>
+                        <p class="timeline-description">Processed at our family-owned mill established in 1987. Three generations of expertise ensure perfect grain separation and minimal breakage.</p>
+                        <div class="timeline-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Mill Location</div>
+                                <div class="detail-value">Amritsar, Punjab</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Process Time</div>
+                                <div class="detail-value">8 hours</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Grain Breakage</div>
+                                <div class="detail-value">< 2%</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Aging Period</div>
+                                <div class="detail-value">2 years</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🔬</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 1, 2025</div>
+                        <h3 class="timeline-title">Quality Testing</h3>
+                        <p class="timeline-description">Comprehensive lab testing for pesticide residue, heavy metals, moisture content, and grain quality standards.</p>
+                        <div class="timeline-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Pesticide Test</div>
+                                <div class="detail-value">✓ Passed</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Heavy Metals</div>
+                                <div class="detail-value">✓ Passed</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Moisture %</div>
+                                <div class="detail-value">12.3%</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Purity</div>
+                                <div class="detail-value">99.8%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">📦</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 3, 2025</div>
+                        <h3 class="timeline-title">Packaging & Shipping</h3>
+                        <p class="timeline-description">Packaged in food-grade bags and shipped via temperature-controlled logistics across India.</p>
+                        <div class="timeline-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Package Date</div>
+                                <div class="detail-value">Feb 3, 2025</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Shipping Method</div>
+                                <div class="detail-value">Express Delivery</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Storage Temp</div>
+                                <div class="detail-value">15-20°C</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Transit Time</div>
+                                <div class="detail-value">2-3 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🏠</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 6, 2025</div>
+                        <h3 class="timeline-title">Delivered to Your City</h3>
+                        <p class="timeline-description">Your rice arrived at our distribution center, ready for same-day or next-day delivery across major Indian cities.</p>
+                        <div class="timeline-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Arrival Date</div>
+                                <div class="detail-value">Feb 6, 2025</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Hub Location</div>
+                                <div class="detail-value">Mumbai / Delhi / Bangalore</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Total Journey</div>
+                                <div class="detail-value">9 days</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Delivery Time</div>
+                                <div class="detail-value">Same/Next Day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farmer Profile -->
+            <div class="farmer-profile">
+                <div class="farmer-photo">👨‍🌾</div>
+                <h3 class="farmer-name">Rajesh Kumar</h3>
+                <p class="farmer-location">📍 Punjab, India • 3rd Generation Farmer</p>
+                <p class="farmer-story">"My grandfather started farming this land in 1965. We take pride in growing the finest basmati rice using traditional methods combined with modern sustainable practices. Every grain represents our family's commitment to quality and the earth."</p>
+            </div>
+
+            <!-- Quality Certificates -->
+            <div class="quality-section">
+                <h3>Quality Certifications</h3>
+                <div class="certificates">
+                    <div class="certificate">
+                        <div class="certificate-icon">🌱</div>
+                        <div class="certificate-name">EU Organic</div>
+                        <div class="certificate-status">Certified ✓</div>
+                    </div>
+                    <div class="certificate">
+                        <div class="certificate-icon">✓</div>
+                        <div class="certificate-name">Food Safety</div>
+                        <div class="certificate-status">ISO 22000</div>
+                    </div>
+                    <div class="certificate">
+                        <div class="certificate-icon">🔬</div>
+                        <div class="certificate-name">Lab Tested</div>
+                        <div class="certificate-status">Passed All Tests</div>
+                    </div>
+                    <div class="certificate">
+                        <div class="certificate-icon">🌍</div>
+                        <div class="certificate-name">Fair Trade</div>
+                        <div class="certificate-status">Certified ✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability Impact -->
+            <div class="sustainability">
+                <h3>Your Impact</h3>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-number">2.4 kg</div>
+                        <div class="impact-label">CO₂ Emissions</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number">0</div>
+                        <div class="impact-label">Pesticides Used</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number">450 L</div>
+                        <div class="impact-label">Water Saved vs. Conventional</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number">1</div>
+                        <div class="impact-label">Farmer Family Supported</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Join the Movement</h2>
+            <p class="contact-subtitle">Be the first to know when we launch. Get exclusive early-bird offers!</p>
+            
+            <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-row">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-row">
+                    <input type="tel" id="phone" placeholder="Phone Number (Optional)">
+                    <select id="city" required>
+                        <option value="">Select Your City</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <select id="interest" required>
+                        <option value="">What interests you most?</option>
+                        <option value="traceability">Complete Traceability</option>
+                        <option value="freshness">Ultra-Fresh Rice (3-7 days)</option>
+                        <option value="organic">Organic & Pesticide-Free</option>
+                        <option value="quality">Premium Quality</option>
+                        <option value="story">Supporting Farmers Directly</option>
+                    </select>
+                </div>
+                <div class="checkbox-wrapper">
+                    <label>
+                        <input type="checkbox" id="updates" checked>
+                        <span>Send me updates about launch and special offers</span>
+                    </label>
+                </div>
+                <button type="submit" class="submit-button">Notify Me When We Launch</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 GrainTrust. Farm-fresh rice delivered across India with complete transparency.</p>
+    </footer>
+
+    <script>
+        // Analytics tracking
+        const analytics = {
+            pageViews: 0,
+            productClicks: {},
+            journeyViews: 0,
+            formSubmissions: 0,
+            sessionStart: new Date().toISOString()
+        };
+
+        // Track page view
+        window.addEventListener('load', function() {
+            analytics.pageViews++;
+            trackEvent('page_view', { timestamp: new Date().toISOString() });
+        });
+
+        // Track events to console (in production, this would send to your analytics service)
+        function trackEvent(eventName, data) {
+            console.log('📊 Analytics Event:', eventName, data);
+            // In production, send to Google Analytics, Mixpanel, or your backend
+            // Example: gtag('event', eventName, data);
+        }
+
+        function showJourney(type) {
+            const modal = document.getElementById('journeyModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Analytics tracking
+            analytics.journeyViews++;
+            if (!analytics.productClicks[type]) {
+                analytics.productClicks[type] = 0;
+            }
+            analytics.productClicks[type]++;
+            
+            trackEvent('journey_viewed', { 
+                product_type: type,
+                batch: batchNumbers[type],
+                timestamp: new Date().toISOString()
+            });
+
+            // Update batch number based on type
+            const batchNumbers = {
+                'basmati': 'BAS-2024-347',
+                'jasmine': 'JAS-2024-189',
+                'brown': 'BRN-2024-521'
+            };
+            document.getElementById('modalBatch').textContent = batchNumbers[type] || 'BAS-2024-347';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('journeyModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('journeyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                city: document.getElementById('city').value,
+                interest: document.getElementById('interest').value,
+                wantsUpdates: document.getElementById('updates').checked,
+                timestamp: new Date().toISOString(),
+                source: 'landing_page'
+            };
+
+            // Log to console (in production, send to your backend)
+            console.log('🎯 Lead Captured:', formData);
+            trackEvent('form_submission', formData);
+
+            // Store in localStorage for now (in production, send to your database)
+            let leads = JSON.parse(localStorage.getItem('graintrust_leads') || '[]');
+            leads.push(formData);
+            localStorage.setItem('graintrust_leads', JSON.stringify(leads));
+
+            analytics.formSubmissions++;
+
+            // Show success message
+            const formMessage = document.getElementById('formMessage');
+            formMessage.className = 'form-message success';
+            formMessage.textContent = `Thank you, ${formData.name}! We'll notify you when we launch in ${formData.city}. 🎉`;
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+
+            // Log analytics summary
+            console.log('📈 Session Analytics:', analytics);
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Track navigation
+                    trackEvent('navigation_click', { 
+                        destination: this.getAttribute('href')
+                    });
+                }
+            });
+        });
+
+        // Track time on page
+        window.addEventListener('beforeunload', function() {
+            const sessionDuration = (new Date() - new Date(analytics.sessionStart)) / 1000;
+            trackEvent('session_end', {
+                duration_seconds: Math.round(sessionDuration),
+                ...analytics
+            });
+        });
+
+        // Export analytics data (for testing)
+        window.getAnalytics = function() {
+            return {
+                ...analytics,
+                leads: JSON.parse(localStorage.getItem('graintrust_leads') || '[]')
+            };
+        };
+
+        console.log('💡 Tip: Run getAnalytics() in console to see all collected data');
+    </script>
+</body>
+</html>
